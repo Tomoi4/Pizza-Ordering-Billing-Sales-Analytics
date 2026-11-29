@@ -74,7 +74,7 @@ for statistics and reconciliation details.
 
 ### Pizza menu
 
-![Pizza Kitchen menu with product photographs and size and quantity selectors](docs/screenshots/Screenshot 2026-11-30 000654.png)
+![Pizza Kitchen menu with product photographs and size and quantity selectors](docs/screenshots/Screenshot/pizza-menu.png)
 
 Photo sources and reuse terms are listed in [Menu photo credits](docs/photo-credits.md).
 
