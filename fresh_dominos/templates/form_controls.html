@@ -1,0 +1,16 @@
+{% macro csrf_field() %}
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+{% endmacro %}
+
+{% macro show_messages() %}
+{% for category, message in get_flashed_messages(with_categories=true) %}
+<div class="flash-message{% if category == 'success' %} flash-success{% endif %}" role="status">{{ message }}</div>
+{% endfor %}
+{% endmacro %}
+
+{% macro logout_form() %}
+<form class="inline-form" method="post" action="{{ url_for('shop.logout') }}">
+{{ csrf_field() }}
+<button class="nav-action" type="submit">Logout</button>
+</form>
+{% endmacro %}

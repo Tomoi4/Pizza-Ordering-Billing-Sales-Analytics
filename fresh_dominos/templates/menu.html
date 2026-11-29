@@ -1,0 +1,69 @@
+{% from "form_controls.html" import csrf_field, show_messages, logout_form %}
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Pizza Menu</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<nav>
+<h2>Pizza Kitchen</h2>
+
+<div>
+<a href="{{ url_for('shop.menu') }}">Menu</a>
+<a href="{{ url_for('shop.cart') }}">Cart</a>
+<a href="{{ url_for('shop.my_orders') }}">My Orders</a>
+{{ logout_form() }}
+</div>
+</nav>
+
+<div class="page-feedback">{{ show_messages() }}</div>
+
+<form method="POST" action="{{ url_for('shop.add_multiple') }}">
+{{ csrf_field() }}
+
+<div class="menu-container">
+
+{% for pizza in pizzas %}
+
+<div class="pizza-card">
+
+{% if pizza.image %}
+<img src="{{ pizza.image }}" alt="{{ pizza.name }}">
+{% else %}
+<div class="pizza-placeholder" aria-hidden="true">&#127829;</div>
+{% endif %}
+
+<span class="badge {% if pizza.type=='Veg' %}veg{% else %}nonveg{% endif %}">
+{{ pizza.type }}
+</span>
+
+<h3>{{ pizza.name }}</h3>
+
+<label>Size</label>
+<select name="size_{{ pizza.id }}">
+<option value="Small">Small ₹{{ pizza.small_price | paise | money }}</option>
+<option value="Medium">Medium ₹{{ pizza.medium_price | paise | money }}</option>
+<option value="Large">Large ₹{{ pizza.large_price | paise | money }}</option>
+</select>
+
+<label>Quantity</label>
+<input class="qty-box" type="number" name="quantity_{{ pizza.id }}" value="0" min="0" max="{{ max_quantity }}" step="1">
+
+</div>
+
+{% endfor %}
+
+</div>
+
+<div class="cart-corner">
+<button class="cart-btn">Add Selected to Cart 🛒</button>
+</div>
+
+</form>
+
+</body>
+</html>

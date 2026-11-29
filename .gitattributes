@@ -1,0 +1,3 @@
+# Normalize text in Git while leaving local checkout settings intact.
+* text=auto
+*.png binary

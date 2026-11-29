@@ -1,0 +1,16 @@
+# Verified in the project's Python 3.11.8 environment.
+# Notebook and shared numerical stack
+numpy==2.2.6
+pandas==2.2.3
+matplotlib==3.9.4
+ipykernel==7.4.0
+nbclient==0.11.0
+
+# Dashboard
+streamlit==1.50.0
+plotly==6.3.1
+pyarrow==19.0.1
+
+# Streamlit 1.50 compatibility bounds for the shared notebook environment.
+packaging==25.0
+pillow==11.3.0

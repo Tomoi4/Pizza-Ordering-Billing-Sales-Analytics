@@ -1,0 +1,40 @@
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Local configuration and private data
+.env
+.env.*
+!.env.example
+.private-backup/
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+/output ss/
+.vscode/*
+!.vscode/settings.json
+
+# Local secrets, scratch files, and generated exports
+.streamlit/secrets.toml
+.envrc
+*.tmp
+*.bak
+*.log
+*~
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+.idea/
+exports/
+output/
+
+# Pre-release diagram with unresolved asset provenance
+/Domino's billing system architecture flowchart.png

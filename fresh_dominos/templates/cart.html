@@ -1,0 +1,100 @@
+{% from "form_controls.html" import csrf_field, show_messages, logout_form %}
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Your Cart</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<script src="{{ url_for('static', filename='forms.js') }}" defer></script>
+</head>
+
+<body>
+
+<nav>
+<h2>Pizza Kitchen</h2>
+
+<div>
+<a href="{{ url_for('shop.menu') }}">Menu</a>
+<a href="{{ url_for('shop.my_orders') }}">My Orders</a>
+{{ logout_form() }}
+</div>
+</nav>
+
+<div class="cart-container">
+
+<h2>Your Cart</h2>
+{{ show_messages() }}
+{% if items %}
+
+<table>
+
+<tr>
+<th>Pizza</th>
+<th>Size</th>
+<th>Price</th>
+<th>Qty</th>
+<th>Total</th>
+<th>Remove</th>
+</tr>
+
+{% for item in items %}
+
+<tr>
+<td>{{ item.name }}</td>
+<td>
+<form class="inline-form" method="post" action="{{ url_for('shop.update_item', item_id=item.id) }}">
+{{ csrf_field() }}
+<select name="size" data-submit-on-change aria-label="Size for {{ item.name }}">
+{% for size, price in item.size_prices.items() %}
+<option value="{{ size }}"{% if size == item.size %} selected{% endif %}>{{ size }} &#8377;{{ price | money }}</option>
+{% endfor %}
+</select>
+<noscript><button class="row-btn" type="submit">Update size</button></noscript>
+</form>
+</td>
+<td>₹{{ item.price | money }}</td>
+<td>
+<form class="inline-form" method="post" action="{{ url_for('shop.update_item', item_id=item.id) }}">
+{{ csrf_field() }}
+<input class="qty-box" type="number" name="quantity" data-submit-on-change value="{{ item.quantity }}" min="1" max="{{ max_quantity }}" step="1" required aria-label="Quantity for {{ item.name }}, {{ item.size }}">
+<noscript><button class="row-btn" type="submit">Update</button></noscript>
+</form>
+</td>
+<td>₹{{ item.subtotal | money }}</td>
+
+<td>
+<form class="inline-form" method="post" action="{{ url_for('shop.remove_item', item_id=item.id) }}">
+{{ csrf_field() }}
+<button class="row-btn" type="submit" aria-label="Remove {{ item.name }}, {{ item.size }}">Remove</button>
+</form>
+</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+
+<div class="bill-section">
+
+<p><strong>Subtotal :</strong> ₹{{ subtotal | money }}</p>
+
+<p><strong>GST (5%, demo) :</strong> ₹{{ gst | money }}</p>
+
+<h3>Total Amount : ₹{{ total | money }}</h3>
+
+</div>
+
+<form method="post" action="{{ url_for('shop.place_order') }}">
+{{ csrf_field() }}
+<input type="hidden" name="checkout_reference" value="{{ checkout_reference }}">
+<button class="order-btn" type="submit">Place Order &#127829;</button>
+</form>
+{% else %}
+<p>Your cart is empty. <a href="{{ url_for('shop.menu') }}">Browse the menu</a> to add a pizza.</p>
+{% endif %}
+
+</div>
+
+</body>
+</html>

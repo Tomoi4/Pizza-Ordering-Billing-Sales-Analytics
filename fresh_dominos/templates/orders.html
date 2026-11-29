@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="cart-container">
+<h2>My Orders</h2>
+{% if orders %}
+<table>
+<thead>
+<tr>
+<th>Order reference</th>
+<th>Date</th>
+<th>Quantity</th>
+<th>Billed amount</th>
+<th>Invoice</th>
+</tr>
+</thead>
+<tbody>
+{% for order, quantity in orders %}
+<tr>
+<td>{{ order.reference }}</td>
+<td>{{ order.ordered_at | order_date }}</td>
+<td>{{ quantity }}</td>
+<td>&#8377;{{ order.total_paise | money }}</td>
+<td><a href="{{ url_for('shop.invoice', order_id=order.id) }}">View invoice</a></td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+{% else %}
+<p>You have no orders yet. <a href="{{ url_for('shop.menu') }}">Browse the menu</a>.</p>
+{% endif %}
+</div>
+{% endblock %}

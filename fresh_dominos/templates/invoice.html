@@ -1,0 +1,98 @@
+{% from "form_controls.html" import logout_form %}
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Pizza Invoice</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<nav>
+<h2>Pizza Kitchen</h2>
+
+<div>
+<a href="{{ url_for('shop.menu') }}">Menu</a>
+<a href="{{ url_for('shop.my_orders') }}">My Orders</a>
+{{ logout_form() }}
+</div>
+</nav>
+
+
+<div class="invoice-container">
+
+<h1>🍕 Pizza Invoice</h1>
+
+<div class="invoice-header">
+<p><strong>Order reference:</strong> {{ order.reference }}</p>
+<p><strong>Date:</strong> {{ order.ordered_at | order_date }}</p>
+</div>
+
+
+<div class="customer-box">
+
+<p><strong>Name:</strong> {{ order.customer_name }}</p>
+<p><strong>Email:</strong> {{ order.customer_email }}</p>
+<p><strong>Phone:</strong> {{ order.customer_phone }}</p>
+<p><strong>Address:</strong> {{ order.customer_address }}</p>
+
+</div>
+
+
+<table class="invoice-table">
+
+<tr>
+<th>Pizza</th>
+<th>Size</th>
+<th>Price</th>
+<th>Qty</th>
+<th>Total</th>
+</tr>
+
+{% for item in order.items %}
+
+<tr>
+<td>{{ item.pizza_name }}</td>
+<td>{{ item.size }}</td>
+<td>₹{{ item.unit_price_paise | money }}</td>
+<td>{{ item.quantity }}</td>
+<td>₹{{ item.line_total_paise | money }}</td>
+</tr>
+
+{% endfor %}
+
+<tr>
+<td colspan="4" style="text-align:right;"><strong>Subtotal</strong></td>
+<td>₹{{ order.subtotal_paise | money }}</td>
+</tr>
+
+<tr>
+<td colspan="4" style="text-align:right;"><strong>GST ({{ order.gst_rate_percent }}%, demo)</strong></td>
+<td>₹{{ order.gst_paise | money }}</td>
+</tr>
+
+<tr class="grand-total">
+<td colspan="4">Grand Total</td>
+<td>₹{{ order.total_paise | money }}</td>
+</tr>
+
+</table>
+
+
+<div class="invoice-buttons">
+
+<button onclick="window.print()" class="print-btn">
+Print Invoice 🖨
+</button>
+
+<a href="{{ url_for('shop.menu') }}">
+<button class="order-btn">Order More Pizza 🍕</button>
+</a>
+
+</div>
+
+</div>
+
+</body>
+</html>

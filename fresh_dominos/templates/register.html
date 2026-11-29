@@ -1,0 +1,59 @@
+{% from "form_controls.html" import csrf_field, show_messages %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<title>Register - Pizza Kitchen</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<script src="{{ url_for('static', filename='forms.js') }}" defer></script>
+</head>
+
+<body>
+
+<div class="form-box">
+
+{{ show_messages() }}
+<form method="POST">
+{{ csrf_field() }}
+
+<h2>Create Account</h2>
+
+<label>Name <span class="required">*</span></label>
+<input type="text" name="name" maxlength="100" required>
+
+<label>Email <span class="required">*</span></label>
+<input type="email" name="email" maxlength="100" required>
+
+<label>Password <span class="required">*</span></label>
+<input type="password" id="password" name="password" minlength="8" maxlength="128" required>
+<label class="password-toggle" hidden>
+<input type="checkbox" data-password-toggle="password"> Show password
+</label>
+
+<label>Phone Number <span class="required">*</span></label>
+<input type="tel"
+name="phone"
+pattern="[6-9][0-9]{9}"
+maxlength="10"
+placeholder="10 digits starting with 6, 7, 8 or 9"
+required>
+
+<label>Address <span class="required">*</span></label>
+<input type="text" name="address" maxlength="200" required>
+
+<button type="submit">Register</button>
+
+<p>
+Already have an account?
+<a href="{{ url_for('shop.login') }}">Login</a>
+</p>
+
+</form>
+
+</div>
+
+</body>
+</html>
