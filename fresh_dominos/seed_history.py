@@ -177,9 +177,9 @@ def validate(connection, options, before):
     return list(checks), len(items), min(dates), max(dates)
 
 
-def main():
+def main(database_path=DATABASE_PATH):
     # mode=rw requires the existing file and prevents accidental database creation.
-    with closing(sqlite3.connect(DATABASE_PATH.as_uri() + "?mode=rw", uri=True, timeout=15)) as connection:
+    with closing(sqlite3.connect(database_path.as_uri() + "?mode=rw", uri=True, timeout=15)) as connection:
         connection.row_factory = sqlite3.Row
         connection.execute("PRAGMA foreign_keys = ON")
         with connection:

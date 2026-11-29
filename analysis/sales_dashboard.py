@@ -425,7 +425,7 @@ def show_filters(items, first, last):
             None if applied_size == ALL_SIZES else applied_size)
 
 
-def main():
+def main(database=DATABASE):
     st.set_page_config(page_title="Pizza Sales Analytics", layout="wide")
     st.html("""
         <style>
@@ -475,7 +475,7 @@ def main():
         </div>
     """)
     try:
-        orders, items = load_data(DATABASE)
+        orders, items = load_data(database)
     except (OSError, sqlite3.Error, pd.errors.DatabaseError):
         st.error("Could not read the demo database. Check that pizza_demo.db exists under fresh_dominos/instance.")
         return
