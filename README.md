@@ -182,13 +182,39 @@ checkout rollback and retries, order history, and schema upgrades.
 
 ## Screenshots
 
-Captured from the running apps in an isolated demo. The invoice shown
-here uses fictional contact details.
+### Pizza Ordering and Billing Application
+
+#### Pizza menu
+
+![Pizza menu with size and quantity selectors](docs/screenshots/pizza-menu.png)
+
+#### Shopping cart
+
+![Cart with size and quantity controls, subtotal, GST, and grand total](docs/screenshots/shopping-cart.png)
+
+#### Billing invoice
+
+The invoice uses fictional customer details.
+
+![Saved invoice with a breakdown of the order, GST, and billed total](docs/screenshots/billing-invoice.png)
+
+### Interactive Sales Analytics Dashboard
+
+#### Sales Overview
 
 ![Sales overview with synthetic KPIs and activity charts](docs/screenshots/sales-overview.png)
 
-- Ordering flow [Menu](docs/screenshots/pizza-menu.png) | [Cart](docs/screenshots/shopping-cart.png) | [Fictional invoice](docs/screenshots/billing-invoice.png)
-- Dashboard [Product Analysis](docs/screenshots/product-analysis.png) | [Customer and Order Analysis](docs/screenshots/customer-order-analysis.png) | [Applied global filters](docs/screenshots/global-filters.png)
+#### Product Analysis
+
+![Product Analysis with product rankings and size and category comparisons](docs/screenshots/product-analysis.png)
+
+#### Customer and Order Analysis
+
+![Customer and Order Analysis with purchase frequency and order value charts](docs/screenshots/customer-order-analysis.png)
+
+#### Applied global filters
+
+![Sales Overview after applying category, pizza, and size filters](docs/screenshots/global-filters.png)
 
 ## Project structure
 
