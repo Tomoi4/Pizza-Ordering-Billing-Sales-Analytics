@@ -2,6 +2,5 @@
 * text=auto
 *.png binary
 *.js linguist-detectable=false
-*.js linguist-detectable=false
 *.mjs linguist-detectable=false
 *.cjs linguist-detectable=false
