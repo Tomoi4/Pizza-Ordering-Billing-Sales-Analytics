@@ -67,14 +67,14 @@ all products are selected.
   covers only its first 28 days.
 
 See the [analytical findings](analysis/phase6_findings.md),
-[SQL queries](analysis/phase6.sql), and [executed EDA notebook](analysis/pizza_sales_eda.ipynb)
+[SQL queries](analysis/phase6.sql), and [executed EDA notebook](analysis/)
 for statistics and reconciliation details.
 
 ## Ordering application screenshots
 
 ### Pizza menu
 
-![Pizza Kitchen menu with product photographs and size and quantity selectors](docs/screenshots/pizza-menu.png)
+![Pizza Kitchen menu with product photographs and size and quantity selectors](docs/screenshots/Screenshot 2026-11-30 000654.png)
 
 Photo sources and reuse terms are listed in [Menu photo credits](docs/photo-credits.md).
 
