@@ -224,11 +224,20 @@ def logout():
     return redirect(url_for("shop.login"))
 
 
+MENU_PHOTOS = {
+    "Margherita": "pizzas/margherita.jpg",
+    "Pepperoni": "pizzas/pepperoni.jpg",
+    "Farmhouse": "pizzas/farmhouse.jpg",
+    "Chicken Fiesta": "pizzas/chicken-fiesta.jpg",
+}
+
+
 @shop.get("/menu")
 @login_required
 def menu():
     pizzas = db.session.scalars(db.select(Pizza).order_by(Pizza.id)).all()
-    return render_template("menu.html", pizzas=pizzas, max_quantity=MAX_QUANTITY)
+    return render_template("menu.html", pizzas=pizzas, max_quantity=MAX_QUANTITY,
+                           menu_photos=MENU_PHOTOS)
 
 
 def parse_quantity(value, minimum):

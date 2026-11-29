@@ -31,10 +31,8 @@
 
 <div class="pizza-card">
 
-{% if pizza.image %}
-<img src="{{ pizza.image }}" alt="{{ pizza.name }}">
-{% else %}
-<div class="pizza-placeholder" aria-hidden="true">&#127829;</div>
+{% if pizza.name in menu_photos %}
+<img src="{{ url_for('static', filename=menu_photos[pizza.name]) }}" alt="{{ pizza.name }} pizza" width="800" height="500">
 {% endif %}
 
 <span class="badge {% if pizza.type=='Veg' %}veg{% else %}nonveg{% endif %}">

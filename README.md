@@ -1,117 +1,110 @@
-# Pizza Ordering, Billing and Sales Analytics
+# Pizza Kitchen | Ordering, Billing & Sales Analytics
 
-An end-to-end portfolio project that follows a pizza purchase from checkout
-to invoice, then analyzes reproducible synthetic orders with SQL, pandas,
-and Streamlit. The business objective is to produce reliable bills and
-explain sales, product mix, basket size, and repeat purchasing from
-relational data.
+An end-to-end portfolio project that follows pizza orders from cart and
+checkout to saved invoices, then analyzes reproducible synthetic sales
+with SQL, pandas, and Streamlit.
 
-**Stack:** Python 3.11, Flask, Flask-Login, SQLAlchemy, SQLite, SQL, pandas,
-Matplotlib, Jupyter, Streamlit, Plotly, HTML, CSS, and minimal JavaScript.
+## Key features
 
-## Project Evolution
+- Account registration, sign-in, and customer-specific carts and order history
+- Size-based pricing, quantity updates, and printable invoices
+- Transactional checkout with integer-paise billing and demo GST
+- Reproducible synthetic data, SQL analysis, and Python EDA
+- Three Streamlit dashboard tabs with global date and product filters
 
-This project evolved from the original Domino's Billing and Ordering
-System, a Flask and SQLite application for ordering and billing. It now
-covers end-to-end transactional analytics with synthetic data generation,
-SQL analysis, Python exploratory data analysis, descriptive statistics,
-and interactive Streamlit dashboards. It remains an independent
-educational project with no affiliation with Domino's.
+## Technology stack
 
-## Architecture
+Python 3.11, Flask, Flask-Login, SQLAlchemy, SQLite, SQL, pandas, NumPy,
+Matplotlib, Jupyter, Streamlit, Plotly, HTML, and CSS.
+
+## Project architecture
 
 ```mermaid
 flowchart LR
-    U["Customer browser"] --> F["Flask ordering and billing"]
-    F --> D[("Local SQLite database")]
+    U["Pizza Kitchen customer"] --> F["Flask checkout and invoices"]
+    F --> D[("Local SQLite")]
     G["Synthetic history generator"] --> D
-    D --> S["SQLite business queries"]
-    D --> N["pandas and Matplotlib EDA"]
-    D --> V["Streamlit and Plotly dashboard"]
+    D --> Q["SQL business analysis"]
+    D --> N["pandas EDA notebook"]
+    D --> S["Streamlit dashboard"]
 ```
 
-Register or sign in, choose sizes and quantities, update the cart, and
-place the order. Checkout saves the order and its lines, then clears the
-cart in a single transaction. Repeated checkout submissions return the
-saved invoice. **My Orders** lists a customer's invoices. Passwords are
-hashed, form changes use CSRF tokens, and ownership checks protect carts
-and invoices.
+SQLite separates customers, pizzas, carts, orders, and order items.
+Checkout stores the invoice and clears the cart in one transaction.
+The analytics queries read synthetic orders only.
 
-## Database and synthetic history
+## Dataset overview
 
-| Table | Role |
-|---|---|
-| `user` | Customer account. One customer can have many orders. |
-| `pizza` | Four catalog products and three size prices per product. |
-| `cart_item` | A customer's active pizza-and-size selection. References the customer and pizza. |
-| `orders` | One row per invoice, with customer ID, reference, UTC timestamp, source, subtotal, GST and billed total. |
-| `order_items` | One row per pizza-and-size line. References the order and pizza and captures the historical name, category, size, quantity and price. |
+The deterministic seed creates **1,000 synthetic orders** across **100 fictional customers**,
+with **2,502 order lines** from **1 June to 28 November 2026 (UTC)**.
+The SQLite database is generated locally and excluded from Git.
 
-Billing uses integer paise and rounds the demo 5% GST half-up once per
-order. The database is created locally and excluded from version control.
-It stores customer details on saved invoices, so keep databases, backups,
-and individual customer invoices private.
+## Key performance indicators
 
-A fixed seed assigns one purchase to each of 100 fictional customers,
-then randomly assigns the remaining purchases across them. UTC dates run
-from 1 June through 28 November 2026. Each order has one to four distinct
-pizza-size pairs and one to four units per line, at catalog prices.
-Generated profiles use reserved example.com addresses and hashed random
-passwords. The dashboard selects only orders marked `synthetic`;
-normal checkout orders are marked `application`.
-
-The generator validates the batch in one transaction. Checks cover
-required values, reference uniqueness, foreign keys, timestamps, billing
-reconciliation, and separation from application records. Running the
-generator again validates the existing batch without inserting duplicates.
-
-## SQL, EDA, and dashboard
-
-- [SQL analysis](analysis/phase6.sql) covers totals, product and size mix,
-  month and time activity, purchase frequency, and data quality.
-- [EDA notebook](analysis/pizza_sales_eda.ipynb) includes six charts and
-  descriptive statistics for basket size and order value. It uses
-  sample standard deviation, quartiles, and IQR, retains valid outliers,
-  and reconciles seven metrics against SQL.
-- **Streamlit** has Sales Overview, Product Analysis, and Customer and
-  Order Analysis tabs. The category immediately narrows product options.
-  **Apply Filters** applies UTC date, category, pizza and size to all tabs.
-  **Reset Filters** restores the full dataset.
-
-| KPI | Definition |
-|---|---|
-| Sales before GST | Invoice subtotals when all products are selected. Otherwise, matching line totals only. |
-| Orders and customers | Distinct matching order IDs and their distinct customer IDs. |
-| Units and average basket | Matching pizzas and matching pizzas per order. |
-| Average and median order value | Mean and median pre-tax amount per matching order. Product filters measure selected-product spending, which can be part of an invoice. |
-| Repeat customer rate | Share of matching customers with at least two matching orders. |
-| GST and billed total | Recorded invoice amounts, shown when all products are in scope. |
-| Product contribution | Share of matching sales or units, depending on the ranking selector. |
-
-Aggregate matching lines to one row per order before calculating
-order-level metrics. Joining invoice totals directly to items repeats
-those totals on multi-line orders.
-
-### Verified results
-
-| Metric | Unfiltered synthetic dataset |
+| Metric | Unfiltered synthetic results |
 |---|---:|
 | Orders | 1,000 |
-| Unique customers | 100 |
-| Order lines | 2,502 |
+| Customers | 100 |
 | Pizzas sold | 6,256 |
-| Sales before GST | INR 2,121,154.00 |
+| Pre-GST sales | INR 2,121,154.00 |
 | GST | INR 106,057.70 |
 | Total billed | INR 2,227,211.70 |
 | Average order value before GST | INR 2,121.15 |
-| Average basket size | 6.26 pizzas |
 | Median order value before GST | INR 2,018.50 |
+| Average basket | 6.26 pizzas |
 | Repeat customer rate | 100.00% |
 
-Farmhouse led in units (1,711), Pepperoni led in pre-GST sales
-(INR 558,720.00), and Large was the most purchased size (2,163 pizzas).
-October recorded the highest pre-GST sales (INR 375,683.00). November
-covers only its first 28 days. See [analytical findings](analysis/phase6_findings.md).
+**Apply Filters** updates all three tabs. Product-filtered sales and order
+values use matching lines. Recorded GST and billed totals are shown when
+all products are selected.
+
+## Key analytical findings
+
+- Farmhouse led in units sold (1,711), and Pepperoni led in pre-GST sales
+  (INR 558,720.00).
+- Large was the most purchased size (2,163 pizzas).
+- October recorded the highest pre-GST sales (INR 375,683.00). November
+  covers only its first 28 days.
+
+See the [analytical findings](analysis/phase6_findings.md),
+[SQL queries](analysis/phase6.sql), and [executed EDA notebook](analysis/pizza_sales_eda.ipynb)
+for statistics and reconciliation details.
+
+## Ordering application screenshots
+
+### Pizza menu
+
+![Pizza Kitchen menu with product photographs and size and quantity selectors](docs/screenshots/pizza-menu.png)
+
+Photo sources and reuse terms are listed in [Menu photo credits](docs/photo-credits.md).
+
+### Shopping cart
+
+![Cart with size and quantity controls, subtotal, GST, and grand total](docs/screenshots/shopping-cart.png)
+
+### Billing invoice
+
+The invoice uses fictional customer details.
+
+![Saved invoice with a breakdown of the order, GST, and billed total](docs/screenshots/billing-invoice.png)
+
+## Analytics dashboard screenshots
+
+### Sales Overview
+
+![Sales overview with synthetic KPIs and activity charts](docs/screenshots/sales-overview.png)
+
+### Product Analysis
+
+![Product Analysis with product rankings and size and category comparisons](docs/screenshots/product-analysis.png)
+
+### Customer and Order Analysis
+
+![Customer and Order Analysis with purchase frequency and order value charts](docs/screenshots/customer-order-analysis.png)
+
+### Applied global filters
+
+![Sales Overview after applying category, pizza, and size filters](docs/screenshots/global-filters.png)
 
 ## Run locally on Windows
 
@@ -176,46 +169,6 @@ extensions. Under **Select Kernel**, choose the project
 & .\.venv\Scripts\python.exe -B -m unittest discover -s tests -v
 ```
 
-The suite uses isolated SQLite databases and fictional accounts. It
-covers authentication, CSRF, cart updates and isolation, rounding,
-checkout rollback and retries, order history, and schema upgrades.
-
-## Screenshots
-
-### Pizza Ordering and Billing Application
-
-#### Pizza menu
-
-![Pizza menu with size and quantity selectors](docs/screenshots/pizza-menu.png)
-
-#### Shopping cart
-
-![Cart with size and quantity controls, subtotal, GST, and grand total](docs/screenshots/shopping-cart.png)
-
-#### Billing invoice
-
-The invoice uses fictional customer details.
-
-![Saved invoice with a breakdown of the order, GST, and billed total](docs/screenshots/billing-invoice.png)
-
-### Interactive Sales Analytics Dashboard
-
-#### Sales Overview
-
-![Sales overview with synthetic KPIs and activity charts](docs/screenshots/sales-overview.png)
-
-#### Product Analysis
-
-![Product Analysis with product rankings and size and category comparisons](docs/screenshots/product-analysis.png)
-
-#### Customer and Order Analysis
-
-![Customer and Order Analysis with purchase frequency and order value charts](docs/screenshots/customer-order-analysis.png)
-
-#### Applied global filters
-
-![Sales Overview after applying category, pizza, and size filters](docs/screenshots/global-filters.png)
-
 ## Project structure
 
 ```text
@@ -236,17 +189,18 @@ tests/test_phase3b.py      Isolated application and migration tests
 requirements.txt          Pinned Flask dependencies
 ```
 
-## Limitations and skills demonstrated
+## Testing and validation
 
-This independent educational project has no affiliation with Domino's
-and uses no real Domino's transactions or customers. The generator does
-not model genuine preferences or seasonality. The repeat rate reflects
-synthetic generation. Profitability requires cost data. Timestamps are
-UTC, November is incomplete, and 5% GST is a demo billing assumption
-rather than general tax guidance. New catalog entries use an emoji
-placeholder. Third-party menu photos and previous local screenshots are
-excluded from publication.
+The application suite uses isolated SQLite databases and fictional accounts
+to test authentication, cart changes, checkout, invoices, and schema upgrades.
+The seed validates the synthetic batch before committing. The notebook
+reconciles seven metrics against SQLite.
 
-**Skills:** relational design, transactional integrity, SQL joins and
-CTEs, reproducible synthetic data, descriptive statistics, pandas EDA,
-dashboard filtering, metric reconciliation, and automated testing.
+## Analytical limitations
+
+This project is an independent educational demonstration using synthetic transaction data. It does not represent the actual operations or sales of any commercial pizza business.
+
+The generator does not model real preferences or seasonality. The repeat
+rate reflects synthetic generation, and profitability requires cost data.
+Timestamps are UTC, November is incomplete, and 5% GST is a demonstration
+assumption.
