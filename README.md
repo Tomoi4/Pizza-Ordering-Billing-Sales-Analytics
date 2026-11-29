@@ -9,6 +9,15 @@ relational data.
 **Stack:** Python 3.11, Flask, Flask-Login, SQLAlchemy, SQLite, SQL, pandas,
 Matplotlib, Jupyter, Streamlit, Plotly, HTML, CSS, and minimal JavaScript.
 
+## Project Evolution
+
+This project evolved from the original Domino's Billing and Ordering
+System, a Flask and SQLite application for ordering and billing. It now
+covers end-to-end transactional analytics with synthetic data generation,
+SQL analysis, Python exploratory data analysis, descriptive statistics,
+and interactive Streamlit dashboards. It remains an independent
+educational project with no affiliation with Domino's.
+
 ## Architecture
 
 ```mermaid
