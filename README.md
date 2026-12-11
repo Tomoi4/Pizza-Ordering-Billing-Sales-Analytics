@@ -94,56 +94,65 @@ The synthetic design enables repeatable analytics, SQL analysis, dashboard repor
 
 ## Application Screenshots
 
-### Analytics Dashboard
+### 📊 Analytics Dashboard
 
 #### Sales Overview
 
 <p align="center">
-  *A potentially unsafe link has been removed*
+  <img src="docs/screenshots/sales-overview.png" width="1000"/>
 </p>
 
-#### Product Analysis
+<details>
+<summary>View Analytics Dashboard Screenshots</summary>
+
+### Product Analysis
 
 <p align="center">
-  *A potentially unsafe link has been removed*
+  <img src="docs/screenshots/product-analysis.png" width="1000"/>
 </p>
 
-#### Customer & Order Analysis
+### Customer & Order Analysis
 
 <p align="center">
-  *A potentially unsafe link has been removed*
+  <img src="docs/screenshots/customer-order-analysis.png" width="1000"/>
 </p>
 
-#### Applied Global Filters
+### Applied Global Filters
 
 <p align="center">
-  *A potentially unsafe link has been removed*
+  <img src="docs/screenshots/global-filters.png" width="1000"/>
 </p>
+
+</details>
 
 ---
 
-### Ordering Application
+### 🍕 Ordering & Billing System
 
-#### Pizza Menu
+<details>
+<summary>View Ordering Application Screenshots</summary>
 
-<p align="center">
-  *A potentially unsafe link has been removed*
-</p>
-
-#### Shopping Cart
+### Pizza Menu
 
 <p align="center">
-  *A potentially unsafe link has been removed*
+  <img src="docs/screenshots/pizza-menu.png" width="1000"/>
 </p>
 
-#### Billing Invoice
+### Shopping Cart
 
 <p align="center">
-  *A potentially unsafe link has been removed*
+  <img src="docs/screenshots/shopping-cart.png" width="1000"/>
 </p>
 
-The invoice uses fictional customer information for demonstration purposes.
+### Billing Invoice
 
+<p align="center">
+  <img src="docs/screenshots/billing-invoice.png" width="1000"/>
+</p>
+
+The invoice uses fictional customer details.
+
+</details>
 ---
 
 ## Project Architecture
