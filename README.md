@@ -91,7 +91,6 @@ The synthetic design enables repeatable analytics, SQL analysis, dashboard repor
 - Customer purchasing behaviour varied across product categories and order sizes.
 
 ---
-
 ## Application Screenshots
 
 ### 📊 Analytics Dashboard
@@ -103,7 +102,7 @@ The synthetic design enables repeatable analytics, SQL analysis, dashboard repor
 </p>
 
 <details>
-<summary>View Analytics Dashboard Screenshots</summary>
+<summary><strong>View Additional Analytics Screenshots</strong></summary>
 
 ### Product Analysis
 
@@ -127,10 +126,10 @@ The synthetic design enables repeatable analytics, SQL analysis, dashboard repor
 
 ---
 
-### 🍕 Ordering & Billing System
+### 🍕 Ordering & Billing Application
 
 <details>
-<summary>View Ordering Application Screenshots</summary>
+<summary><strong>View Ordering Application Screenshots</strong></summary>
 
 ### Pizza Menu
 
@@ -150,10 +149,9 @@ The synthetic design enables repeatable analytics, SQL analysis, dashboard repor
   <img src="docs/screenshots/billing-invoice.png" width="1000"/>
 </p>
 
-The invoice uses fictional customer details.
+The invoice uses fictional customer information for demonstration purposes.
 
 </details>
----
 
 ## Project Architecture
 
@@ -187,10 +185,9 @@ H --> K[Customer Behaviour Analysis]
 
 For complete technical documentation, database design, synthetic data generation methodology, SQL analysis, exploratory data analysis, testing procedures, implementation details, and validation workflows:
 
-📄 **docs/PROJECT_REFERENCE.md**
+📄 **[View Full Project Documentation](docs/PROJECT_REFERENCE.md)**
 
 ---
-
 ## References
 
 - Flask Documentation: https://flask.palletsprojects.com/
