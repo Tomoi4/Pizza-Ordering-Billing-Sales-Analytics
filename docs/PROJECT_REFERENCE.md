@@ -70,42 +70,55 @@ See the [analytical findings](analysis/phase6_findings.md),
 [SQL queries](analysis/phase6.sql), and [executed EDA notebook](analysis/pizza_sales_eda.ipynb)
 for statistics and reconciliation details.
 
-## Ordering application screenshots
+## Ordering Application Screenshots
 
-### Pizza menu
+### Pizza Menu
 
-![Pizza Kitchen menu with product photographs and size and quantity selectors](docs/screenshots/pizza-menu.png)
+<p align="center">
+  <img src="screenshots/pizza-menu.png" width="1000"/>
+</p>
 
-Photo sources and reuse terms are listed in [Menu photo credits](docs/photo-credits.md).
+### Shopping Cart
 
-### Shopping cart
+<p align="center">
+  <img src="screenshots/shopping-cart.png" width="1000"/>
+</p>
 
-![Cart with size and quantity controls, subtotal, GST, and grand total](docs/screenshots/shopping-cart.png)
+### Billing Invoice
 
-### Billing invoice
+<p align="center">
+  <img src="screenshots/billing-invoice.png" width="1000"/>
+</p>
 
 The invoice uses fictional customer details.
 
-![Saved invoice with a breakdown of the order, GST, and billed total](docs/screenshots/billing-invoice.png)
+---
 
-## Analytics dashboard screenshots
+## Analytics Dashboard Screenshots
 
 ### Sales Overview
 
-![Sales overview with synthetic KPIs and activity charts](docs/screenshots/sales-overview.png)
+<p align="center">
+  <img src="screenshots/sales-overview.png" width="1000"/>
+</p>
 
 ### Product Analysis
 
-![Product Analysis with product rankings and size and category comparisons](docs/screenshots/product-analysis.png)
+<p align="center">
+  <img src="screenshots/product-analysis.png" width="1000"/>
+</p>
 
-### Customer and Order Analysis
+### Customer & Order Analysis
 
-![Customer and Order Analysis with purchase frequency and order value charts](docs/screenshots/customer-order-analysis.png)
+<p align="center">
+  <img src="screenshots/customer-order-analysis.png" width="1000"/>
+</p>
 
-### Applied global filters
+### Applied Global Filters
 
-![Sales Overview after applying category, pizza, and size filters](docs/screenshots/global-filters.png)
-
+<p align="center">
+  <img src="screenshots/global-filters.png" width="1000"/>
+</p>
 ## Run locally on Windows
 
 Start in the clone's root directory in PowerShell. Python 3.11.8 was used
